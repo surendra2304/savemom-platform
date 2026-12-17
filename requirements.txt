@@ -1,0 +1,5 @@
+fastapi>=0.110
+SQLAlchemy>=2.0
+pydantic>=2.6
+PyJWT>=2.8
+python-multipart>=0.0.9

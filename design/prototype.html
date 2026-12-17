@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savemom — Clickable Prototype</title>
+<style>
+:root{--teal:#0d9488;--dark:#042f2e;--bg:#f0fdfa;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#e2e8f0}
+header{background:var(--dark);color:#ecfdf5;padding:14px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font-size:18px}header button{background:#115e59;color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer}
+header button.on{background:#14b8a6;font-weight:700}
+.stage{display:flex;gap:28px;justify-content:center;padding:28px;flex-wrap:wrap}
+.phone{width:390px;height:780px;background:var(--bg);border-radius:36px;border:10px solid #0f172a;overflow:hidden;display:flex;flex-direction:column}
+.appbar{background:var(--teal);color:#fff;padding:16px 20px}.appbar b{font-size:18px}
+.screen{flex:1;overflow:auto;padding:16px;display:none}.screen.on{display:block}
+.card{background:#fff;border:1px solid #ccfbf1;border-radius:16px;padding:16px;margin-bottom:12px}
+.btn{display:block;width:100%;background:var(--teal);color:#fff;border:0;padding:13px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:10px}
+.tabbar{display:flex;background:#fff;border-top:1px solid #e2e8f0}
+.tabbar button{flex:1;background:none;border:0;padding:10px 2px;font-size:11px;cursor:pointer;color:var(--muted)}
+.tabbar button.on{color:var(--teal);font-weight:800}
+.rings{display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:10px}
+.ring{width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:7px solid var(--teal);font-size:12px}
+.ring b{font-size:15px}.badge{background:#ccfbf1;color:#115e59;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.badge.gold{background:#fef3c7;color:#92400e}.badge.diamond{background:#cffafe;color:#155e75}.badge.silver{background:#e2e8f0;color:#334155}
+.portal{width:min(1060px,94vw);height:780px;background:#fff;border-radius:16px;overflow:hidden;display:none;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.portal.on{display:flex}.side{width:220px;background:linear-gradient(180deg,#042f2e,#0f766e);color:#ecfdf5;padding:20px 14px}
+.side button{display:block;width:100%;text-align:left;background:none;border:0;color:#ccfbf1;padding:9px 10px;border-radius:8px;cursor:pointer}
+.side button.on{background:#14b8a6;color:#fff;font-weight:700}
+.pmain{flex:1;padding:24px;overflow:auto;background:var(--bg)}
+.pscreen{display:none}.pscreen.on{display:block}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:14px}
+.note{max-width:1060px;margin:0 auto;padding:0 28px 28px;color:#475569;font-size:14px}
+input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin:6px 0}
+</style></head><body>
+<header><b>🌿 Savemom — Clickable Prototype</b>
+<button id="t-mobile" class="on" onclick="show('mobile')">📱 Mobile App</button>
+<button id="t-portal" onclick="show('portal')">🖥️ Employee Portal</button>
+<button id="t-super" onclick="show('super')">🏢 Super Admin</button>
+<span style="font-size:13px;opacity:.8">Design deliverable · Figma file + this prototype + DESIGN_SYSTEM.md</span></header>
+
+<div class="stage">
+<!-- MOBILE -->
+<div class="phone" id="mobile">
+  <div class="appbar"><b>🌿 Savemom</b><div id="m-title" style="font-size:13px;opacity:.9">Login</div></div>
+  <div class="screen on" id="m-login"><div class="card"><h3>Welcome back</h3>
+    <input value="employee@acme.example"><input type="password" value="Employee@123">
+    <button class="btn" onclick="mtab('home','Dashboard')">Sign in</button>
+    <p style="color:var(--muted);font-size:13px">Error state: invalid credentials banner · Loading: spinner on button</p></div></div>
+  <div class="screen" id="m-home"><h3>Welcome, Acme Employee</h3>
+    <div class="card"><b>Today's attendance</b><p>Not checked in yet</p>
+      <button class="btn" onclick="this.textContent='Checked in ✓ 09:02';this.disabled=true">Check in</button></div>
+    <div class="card"><b>Leave balances</b><p>casual 12/12 · sick 10/10 · earned 13/15</p></div>
+    <div class="card">⭐ 120 wellness points · 🔥 4-day streak</div>
+    <div class="card">📣 Welcome to the Wellness Platform</div></div>
+  <div class="screen" id="m-att"><h3>Attendance history</h3>
+    <div class="card">2026-12-17 · present · 8.5h</div><div class="card">2026-12-16 · late · 7.9h</div>
+    <div class="card">2026-12-15 · present · 8.2h</div><p>Total hours: 24.6</p></div>
+  <div class="screen" id="m-leave"><h3>Leave &amp; Permissions</h3>
+    <div class="card"><span class="badge">casual: 12/12</span> <span class="badge">earned: 13/15</span></div>
+    <div class="card">earned · 2026-12-24 → 2026-12-25 <span class="badge gold">pending</span></div>
+    <div class="card">late_arrival · 2026-12-18 <span class="badge">approved</span></div>
+    <button class="btn" onclick="alert('Prototype: apply-leave form (type, dates, reason)')">Apply leave</button>
+    <button class="btn" onclick="alert('Prototype: permission form (kind, date, time, reason)')">Permission request</button></div>
+  <div class="screen" id="m-well"><h3>Wellness score: 86/100</h3>
+    <div class="card"><div class="rings">
+      <div><div class="ring"><b>7,240</b>steps</div>⌚ auto</div>
+      <div><div class="ring"><b>7.2h</b>sleep</div>⌚ auto</div>
+      <div><div class="ring"><b>2,100</b>ml water</div>✍️ manual</div>
+      <div><div class="ring"><b>120</b>kcal</div>✍️ manual</div></div>
+      <p>Meals: breakfast ✅ · lunch ✅ · dinner ⬜<br><small>Reminders 08:00-09:00 / 13:00-14:00 / 19:00-20:00</small></p></div>
+    <div class="card"><b>25-Day Step Challenge</b><p>Target 150,000 · my progress 6,500</p>
+      <button class="btn" onclick="this.textContent='Joined ✓'">Join challenge</button></div>
+    <div class="card"><b>Leaderboard</b><p>#1 Acme Employee — 120 pts<br>#2 Employee Two — 40 pts</p></div>
+    <button class="btn" onclick="alert('Prototype: log today (steps/sleep/water/workout/meals/source)')">Log today</button></div>
+  <div class="screen" id="m-awards"><h3>Awards · 120 points</h3>
+    <div class="card" style="text-align:center;font-size:40px">🥈<p style="font-size:15px"><b>Silver Wellness Star</b><br><span class="badge silver">silver</span> +100 pts</p></div>
+    <div class="card">🥇 Gold Wellness Champion — progress 86/75 ✅ earned on next log</div>
+    <div class="card">💎 Diamond Wellness Legend — progress 86/90</div></div>
+  <div class="screen" id="m-profile"><h3>Profile</h3>
+    <div class="card"><b>Acme Employee</b><p>Software Engineer · Engineering<br>employee@acme.example<br>Reports to: Acme Manager<br>Company: Acme Wellness Pvt Ltd</p></div>
+    <div class="card">🔔 Leave approved — your leave request was approved</div>
+    <button class="btn" onclick="mtab('login','Login')">Secure logout</button></div>
+  <div class="tabbar">
+    <button onclick="mtab('home','Dashboard')">🏠 Home</button>
+    <button onclick="mtab('att','Attendance')">🕘 Attend.</button>
+    <button onclick="mtab('leave','Leave')">🌴 Leave</button>
+    <button onclick="mtab('well','Wellness')">🌿 Wellness</button>
+    <button onclick="mtab('awards','Awards')">🏆 Awards</button>
+    <button onclick="mtab('profile','Profile')">👤 Profile</button>
+  </div>
+</div>
+
+<!-- PORTAL -->
+<div class="portal" id="portal">
+  <div class="side"><b>🌿 Savemom</b><p style="font-size:12px;opacity:.8">Employee Portal · HR</p>
+    <button class="on" onclick="ptab(this,'p-dash')">🏠 Dashboard</button>
+    <button onclick="ptab(this,'p-emp')">👥 Employees</button>
+    <button onclick="ptab(this,'p-att')">🕘 Attendance</button>
+    <button onclick="ptab(this,'p-req')">🌴 Leave &amp; Permissions</button>
+    <button onclick="ptab(this,'p-well')">🌿 Wellness Config</button>
+    <button onclick="ptab(this,'p-awards')">🏆 Awards Config</button>
+    <button onclick="ptab(this,'p-reports')">📊 Reports &amp; Audit</button></div>
+  <div class="pmain">
+    <div class="pscreen on" id="p-dash"><h2>Dashboard</h2>
+      <div class="card">Team present today: <b>4/5</b> · Awaiting approval: 1 leave · 1 permission</div>
+      <div class="card">Leave balances · announcements · upcoming holidays</div></div>
+    <div class="pscreen" id="p-emp"><h2>Employees</h2><table>
+      <tr><th>Name</th><th>Role</th><th>Department</th><th>Points</th></tr>
+      <tr><td>Acme Employee</td><td>employee</td><td>Engineering</td><td>120</td></tr>
+      <tr><td>Acme Manager</td><td>manager</td><td>Engineering</td><td>0</td></tr></table>
+      <button class="btn" style="width:auto;padding:10px 18px">Add employee</button></div>
+    <div class="pscreen" id="p-att"><h2>Attendance</h2><div class="card">Today: 4 present · 2 checked out · missing check-in list · monthly report CSV</div></div>
+    <div class="pscreen" id="p-req"><h2>Leave &amp; Permissions</h2><table>
+      <tr><th>Request</th><th>Status</th><th>Action</th></tr>
+      <tr><td>earned 24→25 Dec</td><td><span class="badge gold">pending</span></td>
+      <td><button onclick="this.parentElement.innerHTML='✅ approved'">Approve</button>
+          <button onclick="this.parentElement.innerHTML='❌ rejected'">Reject</button></td></tr></table></div>
+    <div class="pscreen" id="p-well"><h2>Wellness goal configuration</h2>
+      <div class="card">Dynamic goals — company / department / individual scope. Changes apply to the mobile app instantly, no release.</div>
+      <table><tr><th>Metric</th><th>Target</th><th>Scope</th></tr>
+      <tr><td>steps</td><td>6,000</td><td>company</td></tr>
+      <tr><td>steps</td><td>8,000</td><td>department: Engineering</td></tr>
+      <tr><td>sleep_hours</td><td>7</td><td>company</td></tr>
+      <tr><td>water_ml</td><td>2,500</td><td>company</td></tr></table></div>
+    <div class="pscreen" id="p-awards"><h2>Awards configuration</h2>
+      <table><tr><th>Rule</th><th>Tier</th><th>Threshold</th><th>Auto</th></tr>
+      <tr><td>Silver Wellness Star</td><td><span class="badge silver">silver</span></td><td>score ≥ 50</td><td>yes</td></tr>
+      <tr><td>Gold Wellness Champion</td><td><span class="badge gold">gold</span></td><td>score ≥ 75</td><td>yes</td></tr>
+      <tr><td>Diamond Wellness Legend</td><td><span class="badge diamond">diamond</span></td><td>score ≥ 90</td><td>yes</td></tr></table>
+      <button class="btn" style="width:auto;padding:10px 18px" onclick="alert('Prototype: auto-distribution run — duplicates prevented per period')">Run auto-distribution</button></div>
+    <div class="pscreen" id="p-reports"><h2>Reports &amp; Audit</h2>
+      <div class="card">Export CSV: attendance · leave · wellness · awards</div>
+      <div class="card">Audit log: award.auto_issue · leave.approve · wellness.goal.create …</div></div>
+  </div>
+</div>
+
+<!-- SUPER -->
+<div class="portal" id="super">
+  <div class="side"><b>🌿 Savemom</b><p style="font-size:12px;opacity:.8">Super Admin Portal</p>
+    <button class="on" onclick="ptab(this,'s-dash')">🏢 Companies</button>
+    <button onclick="ptab(this,'s-onboard')">➕ Onboarding</button>
+    <button onclick="ptab(this,'s-plans')">💳 Plans &amp; Features</button>
+    <button onclick="ptab(this,'s-audit')">🧾 Audit Logs</button></div>
+  <div class="pmain">
+    <div class="pscreen on" id="s-dash"><h2>Platform</h2>
+      <div class="card">Companies <b>2</b> · Employees <b>10</b> · Awards issued <b>3</b></div>
+      <table><tr><th>Company</th><th>Plan</th><th>Status</th><th>Employees</th><th></th></tr>
+      <tr><td>Acme Wellness Pvt Ltd</td><td>growth</td><td><span class="badge">active</span></td><td>5</td>
+      <td><button onclick="alert('Prototype: suspend company — its users can no longer log in')">Suspend</button></td></tr>
+      <tr><td>Beta Health Labs</td><td>starter</td><td><span class="badge">active</span></td><td>5</td><td></td></tr></table>
+      <p style="color:var(--muted)">Strict tenant isolation: companies never see each other's data (enforced by JWT company_id, tested).</p></div>
+    <div class="pscreen" id="s-onboard"><h2>Onboard company</h2>
+      <div class="card">Company name · slug · plan · first admin (name/email/password)<br>
+      Defaults seeded: leave policies, wellness goals (6000/7h/2500ml/100kcal), Silver/Gold/Diamond rules.
+      <button class="btn" style="width:auto;padding:10px 18px">Onboard company</button></div></div>
+    <div class="pscreen" id="s-plans"><h2>Plans &amp; feature flags</h2>
+      <div class="card">starter ≤50 · growth ≤250 · enterprise ≤10,000 employees<br>Per-company features: wellness · awards · challenges</div></div>
+    <div class="pscreen" id="s-audit"><h2>Audit logs</h2>
+      <div class="card">company.onboard · company.update · plan.create · template.award_rule.create</div></div>
+  </div>
+</div>
+</div>
+<p class="note">Prototype journeys: mobile login → check-in → leave apply → wellness log → award; portal approvals → goal/award configuration; super-admin onboarding → suspend. States covered: loading, empty, success toast, error banner, disabled button. Full specs: DESIGN_SYSTEM.md · Figma file linked in README.</p>
+<script>
+function show(k){['mobile','portal','super'].forEach(x=>{
+  document.getElementById(x).style.display = x===k ? (x==='mobile'?'flex':'flex') : 'none';
+  document.getElementById('t-'+x).classList.toggle('on',x===k);});}
+function mtab(id,title){document.querySelectorAll('#mobile .screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById('m-'+id).classList.add('on');document.getElementById('m-title').textContent=title;}
+function ptab(btn,id){const root=btn.closest('.portal');
+  root.querySelectorAll('.pscreen').forEach(s=>s.classList.remove('on'));
+  root.querySelectorAll('.side button').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');btn.classList.add('on');}
+show('mobile');
+</script></body></html>

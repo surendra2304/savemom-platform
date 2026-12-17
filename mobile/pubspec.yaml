@@ -1,0 +1,22 @@
+name: savemom_employee_app
+description: Savemom Employee Management & Wellness mobile app (Flutter)
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.1
+  shared_preferences: ^2.2.3
+  intl: ^0.19.0
+  # Wearable / mobile-health integration (Health Connect on Android, HealthKit on iOS).
+  # Wired behind WellnessService.syncFromHealth(); requires platform permission setup
+  # documented in mobile/README.md. Auto-measured rows are sent with source:"auto".
+  health: ^11.0.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+flutter:
+  uses-material-design: true
