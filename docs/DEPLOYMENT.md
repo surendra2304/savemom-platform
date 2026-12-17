@@ -1,3 +1,15 @@
+# Deployment
+
+## Live (17 Dec 2026)
+- Portal: https://savemom-wellness-platform.vercel.app
+- API: https://savemom-wellness-platform.vercel.app/api (Swagger /api/docs)
+- Source: https://github.com/surendra2304/savemom-platform (Vercel project
+  savemom-wellness-platform, team surendra2304s-projects; auto-deploys on
+  push to main). Static React build at repo root (index.html + assets/),
+  FastAPI serverless at api/index.py, root requirements.txt.
+- Demo DB: SQLite in /tmp, ephemeral, reseeded on cold start. For
+  production set DATABASE_URL to PostgreSQL in Vercel env vars.
+
 # Deployment Guide
 
 Nothing in this handover is deployed yet — no live URLs exist. The steps below
