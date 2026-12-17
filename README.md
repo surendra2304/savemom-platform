@@ -11,6 +11,20 @@ tenant isolation, RBAC, JWT auth, audit logs, Swagger.
 (enable link sharing before submission) · Clickable prototype:
 `design/prototype.html` · Design system: `design/DESIGN_SYSTEM.md`
 
+## Live deployment (17 Dec 2026)
+
+- **Web portal:** https://savemom-wellness-platform.vercel.app
+- **API:** https://savemom-wellness-platform.vercel.app/api (health: `/api/health`, Swagger: `/api/docs`)
+- **Source:** https://github.com/surendra2304/savemom-platform
+- Deployed on Vercel (account surendrabtech12321@gmail.com): React portal as
+  static build, FastAPI as a Python serverless function (`api/index.py`).
+- **Demo database disclosure:** the live demo runs SQLite in `/tmp`
+  (ephemeral) and reseeds the two demo companies on cold start — data
+  written during a session may reset. Production should set `DATABASE_URL`
+  to PostgreSQL (models/Alembic are Postgres-ready); no code change needed.
+- Verified live 17 Dec 2026: portal 200, `/api/health` 200, employee and
+  super-admin login 200 with the seeded credentials below, `/api/docs` 200.
+
 ## Run locally (5 minutes)
 
 ```bash
@@ -95,13 +109,14 @@ docker-compose.yml, .env.example
 | 6 | Wellness progress, challenges, historical reports | **Met** (rings, score, challenges, leaderboard, history, CSV) |
 | 7 | Silver/Gold/Diamond configured, auto-distributed, viewed | **Met** (tested auto-issue of all 3 tiers, no duplicates) |
 | 8 | Award history, rules, admin actions recorded securely | **Met** (history + audit logs) |
-| 9 | All three apps integrated with deployed backend | **Partial** — all three integrate with the same API contract, but **nothing is deployed** (no live URLs) and the APK is not built |
-| 10 | Figma, APK, live URLs, source, docs, test reports delivered | **Partial** — Figma file created (link above), source + docs + test report delivered; **APK and live URLs not delivered** (see gaps) |
+| 9 | All three apps integrated with deployed backend | **Partial** — web portal + API deployed live (URLs above) on the same API contract; Flutter source integrates with the same contract but the APK is not built / not device-verified |
+| 10 | Figma, APK, live URLs, source, docs, test reports delivered | **Partial** — Figma file created (link above; link sharing still to enable), live URLs + source + docs + test report delivered; **APK not delivered** (see gaps) |
 
 ## Known gaps (not faked)
 
-1. **No deployment / live URLs** — prepared (Docker, compose, env template,
-   deployment guide) but not deployed to any account.
+1. **Live demo DB is ephemeral** — deployed on Vercel with SQLite in `/tmp`,
+   reseeded on cold start (see Live deployment). PostgreSQL via
+   `DATABASE_URL` is the production path.
 2. **APK not built** — no Flutter/Android SDK on the build machine; complete
    Flutter source + build instructions delivered instead. No physical-device
    testing done.
